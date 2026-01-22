@@ -1,65 +1,130 @@
-import Image from "next/image";
+'use client';
+import { easeInOut, motion , useAnimation, useInView, useScroll } from "framer-motion";
+import { useEffect } from "react";
 
+
+const gridContainerVarients = {
+        hidden : { opacity: 0},
+        show : { opacity: 1, transition : { staggerChildren: 0.25}}
+  
+}
+
+const gridSquareVarients = {
+    hidden : {opacity : 0}, show : { opacity : 1}
+
+}
+
+const svgIconVarients ={
+  hidden : { pathLength : 0 , fill : "rgba(255,255,255,0)"},
+  show : { pathLength : 1 , fill : "rgba(255,255,255,1)", transition : { duration : 2 , ease : easeInOut}}
+}
 export default function Home() {
+  const { scrollYProgress : completionProgress } = useScroll();
+  const containerRef = null;
+  const mainControllers = useAnimation();
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <div className="flex flex-col overflow-x-hidden">
+      <motion.section 
+      variants={ gridContainerVarients}
+      initial="hidden"
+      animate="show"
+      className="grid grid-cols-3 p-10 gap-10">
+        
+        <motion.div 
+        variants={gridSquareVarients}
+        className="bg-slate-800 aspect-square rounded-lg justify-center flex items-center gap-10">
+        
+          <motion.div 
+           initial = {{ opacity : 0, y : 100}}
+          animate = {{ opacity : 1, y : 0}}
+          transition = {{ duration : 1, ease : 'easeInOut', delay : 0.2}}
+          className="rounded-lg w-20 h-20 bg-stone-100" />
+
+          <motion.div 
+           initial = {{ opacity : 0, y : -100}}
+          animate = {{ opacity : 1, y : 0}}
+          transition = {{ duration : 1, ease : 'easeInOut', delay : 0.4}}
+          className="rounded-full w-20 h-20 bg-stone-100" />
+        </motion.div>
+
+        <motion.div 
+        variants={gridSquareVarients}
+        className="bg-slate-800 aspect-square rounded-lg justify-center flex items-center gap-10">
+          <motion.div className="w-1/3 h-1/3 shadow-md bg-rose-400"
+            animate = {{
+            scale: [1,2,2,1],
+            rotate: [0,90,90,0],
+            borderRadius: ["10%","10%","50%","10%"]
+           
+          }}
+          transition={{duration: 5, ease: "easeInOut", repeat: Infinity, repeatDelay: 1}}
+          /> 
+        </motion.div>
+
+        <motion.div 
+        variants={gridSquareVarients}
+        className="bg-slate-800 aspect-square rounded-lg justify-center flex items-center gap-10">
+        
+         <motion.button className="bg-emerald-400 w-1/2 py-4 rounded-lg text-2xl text-gray-100 font-light tracking-wide"
+         whileTap={{scale: 0.9}}
+         whileHover={{scale: 1.1 , backgroundColor: '#d1d5db' , color: 'black'}}
+         transition={{bounceDamping: 10, stiffness: 10}}
+         
+         >
+            submit
+
+         </motion.button>   
+       
+        </motion.div>
+
+
+        <motion.div 
+        variants={gridSquareVarients}
+        className="bg-slate-800 aspect-square rounded-lg justify-center flex items-center gap-10">
+
+            <motion.div className="w-1/3 h-1/3 bg-orange-800 cursor-grab " drag 
+            dragConstraints={{ top: -125, left: -125, right: 125, bottom: 125 }}
+            dragTransition={{bounceStiffness: 600, bounceDamping: 10}}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        </motion.div>
+
+
+        <motion.div 
+        variants={gridSquareVarients}
+        className="bg-slate-800 aspect-square rounded-lg justify-center flex items-center gap-10">
+          <motion.div className="w-40 aspect-square bg-gray-50/20 rounded-xl">
+            <motion.div className="w-full bg-gray-400 rounded-xl h-full origin-bottom" style={{scaleY: completionProgress}}/>
+          </motion.div>
+        </motion.div>
+
+
+        <motion.div 
+        variants={gridSquareVarients}
+        className="bg-slate-800 aspect-square rounded-lg justify-center flex items-center gap-10">
+            <motion.svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox= "0 0 24 24"
+            className="w-1/2 h-1/2 stroke-amber-500 stroke-[0.5] "
+            >
+
+             <motion.path 
+              d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"
+              variants={svgIconVarients}
+              initial="hidden"
+              animate="show"
+              transition={
+                {
+                  default : {duration: 2, ease : 'easeIn', delay: 2 , repeat: Infinity, repeatType : 'reverse', repeatDelay: 1},
+                  fill: {duration: 2, ease : 'easeIn', delay: 2 , repeat: Infinity, repeatType : 'reverse', repeatDelay: 1}
+                }
+              }
+            
+            />
+
+            </motion.svg>
+        </motion.div>
+             </motion.section>
     </div>
   );
 }
